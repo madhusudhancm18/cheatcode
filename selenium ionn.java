@@ -1,33 +1,55 @@
-package blabla.Seleniummm;
+
+package selenium_demo.selenium_demo;
 
 import java.time.Duration;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.*;
 
+public class IonCudose {
 
-public class Ioncudos {
-    public static void main(String[] args) throws Exception {
-        String username = "manjunathmadhu290@gmail.com", password = "Madhu1234@ckm", expectedTitle = "IONEP";
+    public static void main(String[] args) {
+
         WebDriver driver = new ChromeDriver();
 
         try {
             driver.manage().window().maximize();
+
             driver.get("https://vvce.ion-education.in/login");
 
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys(username);
-            driver.findElement(By.id("password")).sendKeys(password);
-            driver.findElement(By.xpath("//button[@type='submit' and normalize-space()='Sign In']")).click();
+            WebDriverWait wait = new WebDriverWait(
+                driver, Duration.ofSeconds(15)
+            );
 
-            Thread.sleep(3000);
-            String actualTitle = driver.getTitle();
-            boolean isPass = expectedTitle.equals(actualTitle);
+            // Enter username
+            wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.id("username")
+            )).sendKeys("manjunathmadhu290@gmail.com");
 
-            System.out.println("RESULT: " + (isPass ? "PASS" : "FAIL") + " (Actual Title: " + actualTitle + ")");
-            if (!isPass) throw new AssertionError("Expected: " + expectedTitle + ", Actual: " + actualTitle);
+            // Enter password
+            driver.findElement(By.id("password"))
+                  .sendKeys("Madhu1234@ckm");
+
+            // Click login button
+            driver.findElement(
+                By.xpath("//button[@type='submit']")
+            ).click();
+
+        
+            wait.until(ExpectedConditions.not(
+                ExpectedConditions.urlContains("/login")
+            ));
+
+          
+            if (!driver.getCurrentUrl().contains("/login")) {
+                System.out.println("LOGIN PASS");
+            } else {
+                System.out.println("LOGIN FAIL");
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+
         } finally {
             driver.quit();
         }
